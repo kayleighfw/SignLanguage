@@ -1,0 +1,44 @@
+syntax = "proto3";
+option csharp_namespace = "backend.grpc";
+package gesture;
+
+message Landmark {
+  float x = 1;
+  float y = 2;
+  float z = 3;
+}
+
+message Landmarks {
+  repeated Landmark landmarks = 1;
+  string handedness = 2;
+}
+
+message PredictRequest {
+  string session_id = 1;
+  repeated Landmarks hands = 2;
+  repeated Landmark face_landmarks = 3;
+}
+
+message Prediction {
+  string result = 1;
+}
+
+service GestureService {
+  rpc Predict (stream PredictRequest) returns (stream Prediction);
+}
+
+
+message VideoRequest {
+  bytes video = 1;         // Video 
+  string annotator = 2;    // Persoon
+  string label = 3;        // Label
+}
+
+message VideoResponse {
+  string status = 1;
+  string video_id = 2;
+}
+
+service VideoService {
+  rpc UploadSingleVideo(VideoRequest) returns (VideoResponse);
+}

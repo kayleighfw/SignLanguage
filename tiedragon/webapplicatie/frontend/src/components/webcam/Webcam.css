@@ -1,0 +1,164 @@
+/* Font import (optioneel) */
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/zalando-sans-expanded@latest/latin-400-normal.css');
+
+body, .home-page {
+  font-family: 'Poppins', Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background-color: white; 
+}
+
+/* Header */
+.header {
+  height: 15vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10;
+}
+
+/* Logo en profiel */
+.logoTieDragon { 
+  height: 100%; 
+  max-height: 13vh; 
+}
+.profile { 
+  height: 100%; 
+  max-height: 7vh; 
+  background-color: #e8e8e8; 
+  border-radius: 50%; 
+}
+.profilePicture { 
+  height: 100%; 
+  max-height: 7vh; 
+}
+.profileMenu { 
+  position: absolute; 
+  top: 110%; 
+  right: 0; 
+  background: white; 
+  border: 1px solid #ccc; 
+  border-radius: 6px; 
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15); 
+  min-width: 160px; 
+  z-index: 100; 
+}
+.menuItem { 
+  padding: 10px 15px; 
+  cursor: pointer; 
+  font-size: 0.9rem; 
+  color: #333; 
+}
+.menuItem:hover { 
+  background-color: #f0f0f0; 
+  border-radius: 6px; 
+}
+.menuIcon { 
+  width: 3rem; 
+  height: 3rem; 
+  margin-bottom: -5px; 
+  vertical-align: middle; 
+}
+
+/* Paginalay-out */
+.page {
+  display: flex;
+  height: 85vh;
+  position: relative;
+  z-index: 5; 
+}
+
+/* Linkerkant */
+.left {
+  flex: 0 0 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  position: relative;
+  z-index: 5;
+}
+
+.webcam-wrapper {
+  width: 1200px;
+  height: 1000px;
+  position: relative;
+}
+
+.webcam-placeholder {
+  width: 90%;
+  height: 100%;
+  display: block;
+}
+
+.handtracker-overlay {
+  position: absolute;
+  top: 300px;
+  left: 217px;
+  width: 54%;
+  height: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Rechterkant (vertaling) */
+.right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+  z-index: 5;
+}
+
+.translation-container {
+  width: 100%;
+  max-width: 800px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  padding: 1rem;
+  backdrop-filter: blur(5px);
+}
+
+.translation-header {
+  font-size: 2rem;
+  font-weight: 500;
+  color: #171716;
+  margin-bottom: 1rem;
+}
+
+.translation-area {
+  background: #e8e8e8;
+  min-height: 180px;
+  max-height: 500px;
+  font-size: 1.18em;
+  color: #7c7c7c;
+  border-radius: 15px;
+  border: none;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+/* Scrollbars */
+.translation-area::-webkit-scrollbar {
+  width: 8px;
+  background: #e8e8e8;
+  border-radius: 6px;
+}
+.translation-area::-webkit-scrollbar-thumb {
+  background: #b3b3b3;
+  border-radius: 6px;
+}
+.translation-area {
+  scrollbar-width: thin;
+  scrollbar-color: #b3b3b3 #e8e8e8;
+}

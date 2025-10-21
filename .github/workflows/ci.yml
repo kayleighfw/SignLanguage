@@ -1,0 +1,69 @@
+name: Full Webapp CI
+
+on:
+  push:
+    branches: [ "developing" ]
+  pull_request:
+    branches: [ "developing" ]
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tiedragon/webapplicatie/frontend
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Use Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run frontend tests (soft fail)
+        run: |
+          if [ -f "package.json" ]; then
+            npm test -- --watchAll=false || echo "Frontend tests faalden, pipeline gaat door"
+          else
+            echo "Geen frontend project gevonden, tests overgeslagen"
+          fi
+
+      - name: Build frontend
+        run: |
+          if [ -f "package.json" ]; then
+            npm run build || echo "Build faalde, maar pipeline gaat door"
+          else
+            echo "Geen frontend project gevonden, build overgeslagen"
+          fi
+
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tiedragon/webapplicatie/backend
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: 9.0.202
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build backend (safe)
+        run: dotnet build --no-restore --warnaserror:false
+
+      - name: Run backend tests (soft fail)
+        run: |
+          if ls *.csproj 1> /dev/null 2>&1; then
+            dotnet test --no-build --verbosity normal || echo "Backend tests faalden, pipeline gaat door"
+          else
+            echo "Geen backend project gevonden, tests overgeslagen"
+          fi

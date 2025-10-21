@@ -1,0 +1,331 @@
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/zalando-sans-expanded@latest/latin-400-normal.css');
+
+.home-container { 
+  background-color: white;
+    z-index: 1; 
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* ---------------- TOP CONTAINER ---------------- */
+.top-center-box {
+  margin-top: 10px;
+  padding: 40px;
+  width: 90%; 
+  height: 230px;
+  border-radius: 30px;
+  color: white; 
+  display: flex;
+  justify-content: flex-start; 
+  align-items: center;
+  font-size: 1.2rem;
+  position: relative; 
+  background: linear-gradient(135deg, #025A7E, #0a7793, #0EBEE4);
+  overflow: visible;
+}
+
+.top-center-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%; 
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.1) 2px,
+    transparent 2px,
+    transparent 20px
+  );
+  pointer-events: none;
+  border-radius: 30px;
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 50%);
+  mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 60%);
+}
+
+.welcome-text {
+  position: relative;
+  z-index: 5;
+  max-width: 50%;
+  color: white;
+  font-family: 'Zalando Sans Expanded', sans-serif;
+  margin-bottom: 70px;
+  margin-left: 30px;
+}
+
+.welcome-text h1 {
+  font-size: 2.9rem;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  background: white;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.welcome-text p {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: white;
+}
+
+.dragon-image {
+  position: absolute;
+  top: -20px; 
+  right: 30%;
+  height: 550px;
+  width: auto;
+  z-index: 10;
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.25));
+}
+
+/* ---------------- BOTTOM LEFT ---------------- */
+.bottom-left-label {
+  position: absolute;
+  bottom: 235px; 
+  left: 60px;    
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: black;
+  font-family: 'Zalando Sans Expanded', sans-serif;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.bottom-left-label:hover {
+  color: #0EBEE4; 
+}
+
+.bottom-left-square {
+  position: absolute;
+  bottom: 10px;
+  left: 40px;
+  width: 200px;
+  height: 210px;
+  background: linear-gradient(135deg, #025A7E, #0a7793, #0EBEE4); 
+  border-radius: 30px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.bottom-left-square:hover {
+  transform: scale(1.01); 
+}
+
+.bottom-square-image {
+  width: 120%; 
+  height: auto; 
+  display: block;
+  margin: 10px auto; 
+  border-radius: 15px;
+  margin-left: 20px;
+  margin-top: 22.9px;
+}
+
+.bottom-square-text {
+  position: absolute;
+  top: 20px; 
+  left: 20px; 
+  font-size: 1rem;
+  font-weight: bold;
+  color: rgb(207, 207, 207);
+  font-family: 'Zalando Sans Expanded', sans-serif;
+  line-height: 1.8rem; 
+  z-index: 5;
+}
+
+.second-square {
+  left: 280px;
+  bottom: 10px;
+}
+
+/* ---------------- FAQ SECTION ---------------- */
+.faq-text {
+  position: absolute;
+  bottom: 230px; 
+  left: 550px; 
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: black;
+  font-family: 'Zalando Sans Expanded', sans-serif;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.faq-text:hover {
+  color: #0EBEE4;
+}
+
+.faq-boxes {
+  position: absolute;
+  bottom: 30px; 
+  left: 550px;  
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.faq-box {
+  width: 210px;
+  height: 45px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px; 
+  padding: 0 15px;
+  color: rgb(0, 0, 0);
+  font-family: 'Zalando Sans Expanded', sans-serif;
+  font-weight: bold;
+  font-size: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.faq-box img {
+  width: 18px;   
+  height: 18px;
+}
+
+/* ---------------- RECHTER ZIJDE: VIERKANTEN ---------------- */
+.faq-right-squares {
+  position: absolute;
+  bottom: 10px;
+  left: 870px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.faq-square {
+  width: 180px;
+  height: 120px;
+  background: linear-gradient(135deg, #025A7E, #0a7793, #0EBEE4);
+  border-radius: 30px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.faq-square-image {
+  width: 85%;
+  height: auto;
+  display: block;
+  margin: auto;
+}
+
+/* ---------------- DUNNE LICHTE RECHTHOEKEN ---------------- */
+.faq-thin-boxes {
+  position: absolute;
+  bottom: 10px;
+  left: 1140px; 
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.faq-thin-box {
+  width: 300px;
+  height: 77px;
+  background: linear-gradient(135deg, #f9f9f9, #ececec, #d9d9d9);
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, background 0.3s ease;
+  backdrop-filter: blur(3px);
+}
+
+.faq-thin-box:hover {
+  background: linear-gradient(135deg, #ffffff, #f0f0f0, #dcdcdc);
+}
+
+.faq-thin-box p {
+  font-family: 'Zalando Sans Expanded', sans-serif;
+  font-size: 13px;
+  color: #333;
+  padding: 12px 18px;
+  line-height: 0.84rem;
+  margin: 0;
+}
+
+.faq-thin-box strong {
+  color: #025A7E; 
+}
+
+/* ---------------- CANVAS ---------------- */
+.bgCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1; 
+  pointer-events: none;
+}
+
+.home-waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 110%;
+  height: 370px;
+  z-index: -1; 
+  pointer-events: none;
+}
+
+.home-waves path:nth-child(1) {
+  fill: rgba(43, 54, 63, 0.3); 
+}
+
+.home-waves path:nth-child(2) {
+  fill: rgba(43, 54, 63, 0.2); 
+}
+
+.home-waves path:nth-child(3) {
+  fill: rgba(43, 54, 63, 0.1); 
+}
+.cta-button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: transparent;
+  border: 2px solid #0EBEE4;
+  color: white;
+  font-family: 'Zalando Sans Expanded', sans-serif;
+  font-weight: bold;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-block;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.cta-button span {
+  display: inline-block;
+  animation: textPulse 1.8s infinite;
+}
+
+/* Hover effect voor interactiviteit */
+.cta-button:hover {
+  color: rgb(200, 191, 191);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* Pulse animatie voor de tekst */
+@keyframes textPulse {
+  0%, 100% {
+    transform: scale(1);
+    color: #0EBEE4;
+  }
+  50% {
+    transform: scale(1.02);
+    color: #17c6ed;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "webapplicatie",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+  "all": "concurrently \"npm --prefix frontend start\" \"cd backend && docker-compose up -d && dotnet run\""
+ },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

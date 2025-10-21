@@ -1,0 +1,105 @@
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/zalando-sans-expanded@latest/latin-400-normal.css');
+
+.header {
+  height: 15vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+  padding: 0 20px;
+  box-sizing: border-box;
+  background-color: #fff;
+}
+
+.header-left {
+  flex: 0 0 auto; 
+}
+
+.logoText {
+  font-family: 'Zalando Sans Expanded', sans-serif;
+  font-size: 25px;
+  font-weight: bold;
+  color: #333;
+  margin-right: 800px;
+
+}
+
+.header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center; 
+}
+
+.navMenu {
+  display: flex;
+  gap: 40px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.navItem {
+  cursor: pointer;
+  color: #333;
+  transition: color 0.2s;
+  margin-right: 10px;
+}
+
+.navItem:hover {
+  color: #007bff;
+}
+
+.header-right {
+  flex: 0 0 auto; 
+}
+
+.profile {
+  height: 7vh;
+  width: 7vh;
+  background-color: #e8e8e8;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-left: 60px;
+}
+
+.profilePicture {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.profileMenu {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  min-width: 160px;
+  z-index: 100;
+}
+
+.menuItem {
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menuItem:hover {
+  background-color: #f0f0f0;
+  border-radius: 6px;
+}
+
+.menuIcon {
+  width: 1.5rem;  
+  height: 1.5rem;
+  display: inline-block;
+}
